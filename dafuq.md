@@ -11,16 +11,15 @@
 
 ### Components
 
-A static component represents a type known to the system at compiletime, using Nim's metaprogramming features to attempt to keep this GC safe.   
+A static component represents a type known to the system at compiletime, using Nim's metaprogramming features.   
 A dynamic component has a number of slots which hold Objects.   
-A component that holds no data can be called behavioral. These components can be freely added and removed from AggregateTypes without requiring 
+A component that holds no data can be called behavioral. These components can be freely added and removed from AggregateTypes.
+
+### AggregateType
+
+Just a list of components and data offsets. Components can be moved around freely, but adding or removing a data component would require reallocating the Objects that used them.
 
 
-
-what is entity
-Entity is an aggregate of components. Their combined data and behaviors.
-what is component
-Components are data and/or behavior. We use an object type (similar to a struct) to store data, and define messages to implement behavior.
 Message
 Message is a function that operates on an entity. There are two kinds of messages, unicast and multicast. Unicast messages are fulfilled by at most ONE component, while multicast messages may be
 Return value
