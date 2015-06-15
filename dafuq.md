@@ -33,3 +33,27 @@ Message is not defined at all in the base object model, since they are just Obje
 ##### Dispatch
 
 Though messages are vaguely defined at this level, the method of message resolution is clear to see. If an AggregateType is an ordered collection of Components, then root behavior starts at one end and new behavior starts at the other end. Dispatching starts at the new behavior and looks back towards the root of the object to find a matching message name.
+
+## The language and the VM
+
+I have chosen to model a Smalltalk-like language on top of the object model. A virtual machine was implemented to make this possible. The VM is a test of the object model, and my patience/sanity. Smalltalk is a language with incredibly simple requirements, there is no branching for control flow for example, blocks are used instead. This means that instead of using bytecode instructions to jump, the game becomes correctly managing an active context. The root VM is a simple object that encapsulates an active context. It provides an entry point "tick" that performs one instruction on the active context and returns.
+
+### VM goals
+
+* Serialization of state - at any time the VM should be able to serialize to be able to saved to disk or sent over a network
+* All data, no hoodoo - primitive methods are black boxes that block execution until they return, the goal then should be to describe the VM in the object system but in high enough terms that it can describe itself. The goal is to remove the black boxes and let uncensored nudity flow freely.
+
+### Bytecode
+
+Bytecode always lives in methods
+
+Currently necessary instruction set:
+```nim
+type Instr* {.pure.} = enum
+    NOP, 
+    PushPOD, PushBLOCK, 
+    PushNIL, PushThisContext,
+    Pop, Send, 
+    GetSlot, SetSlot, ExecPrimitive, 
+    Return
+```
