@@ -32,4 +32,4 @@ Message is not defined at all in the base object model, since they are just Obje
 
 ##### Dispatch
 
-Though messages are vaguely defined at this level, the method of message resolution is clear to see. If an AggregateType is an ordered collection of Components, then root behavior starts at one end and new behavior starts at the other end.
+Though messages are vaguely defined at this level, the method of message resolution is clear to see. If an AggregateType is an ordered collection of Components, then root behavior starts at one end and new behavior starts at the other end. Dispatching starts at the new behavior and looks back towards the root of the object to find a matching message name.
